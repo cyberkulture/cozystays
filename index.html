@@ -1,0 +1,99 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { BedDouble, Wifi, MapPin, Phone, Mail } from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function CozyStaysWebsite() {
+  return (
+    <div className="min-h-screen bg-neutral-50 text-neutral-800">
+      {/* Hero Section */}
+      <section className="relative bg-[url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85')] bg-cover bg-center">
+        <div className="bg-black/50">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="max-w-6xl mx-auto px-6 py-32 text-white"
+          >
+            <h1 className="text-5xl font-bold mb-6">Welcome to CozyStays.ke</h1>
+            <p className="text-xl mb-8 max-w-2xl">
+              Comfortable, stylish, and affordable short‑term stays designed to make you feel right at home.
+            </p>
+            <Button size="lg" className="rounded-2xl">Book Your Stay</Button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="max-w-6xl mx-auto px-6 py-20">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="text-3xl font-semibold mb-4">About CozyStays</h2>
+          <p className="text-lg max-w-3xl">
+            CozyStays.ke offers carefully selected BnB spaces that combine modern comfort, great locations, and warm hospitality. Whether you’re traveling for business or leisure, we provide a peaceful place to relax and recharge.
+          </p>
+        </motion.div>
+      </section>
+
+      {/* Features */}
+      <section className="bg-white py-20">
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+          {[{
+            icon: <BedDouble className="h-8 w-8" />,
+            title: "Comfortable Rooms",
+            text: "Clean, modern interiors with premium bedding for restful nights."
+          },{
+            icon: <Wifi className="h-8 w-8" />,
+            title: "Fast Wi‑Fi",
+            text: "Reliable internet for work, streaming, and staying connected."
+          },{
+            icon: <MapPin className="h-8 w-8" />,
+            title: "Great Locations",
+            text: "Easy access to key areas, transport, and local attractions."
+          }].map((item, i) => (
+            <Card key={i} className="rounded-2xl shadow-sm">
+              <CardContent className="p-6">
+                <div className="mb-4 text-neutral-700">{item.icon}</div>
+                <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
+                <p>{item.text}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="bg-neutral-900 text-white py-20">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-3xl font-semibold mb-4">Book With Confidence</h2>
+          <p className="text-lg mb-6">
+            Enjoy flexible bookings, friendly support, and a truly cozy experience.
+          </p>
+          <Button size="lg" variant="secondary" className="rounded-2xl">Reserve Now</Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-neutral-100 py-10">
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-6 text-sm">
+          <div>
+            <h4 className="font-semibold mb-2">CozyStays.ke</h4>
+            <p>Your trusted BnB partner for comfortable stays.</p>
+          </div>
+          <div>
+            <h4 className="font-semibold mb-2">Contact</h4>
+            <p className="flex items-center gap-2"><Phone size={14}/> 0710 266 331</p>
+            <p className="flex items-center gap-2"><Mail size={14}/> kimanikelvin338@gmail.com</p>
+          </div>
+          <div>
+            <h4 className="font-semibold mb-2">Location</h4>
+            <p className="flex items-center gap-2"><MapPin size={14}/> Kenya</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
